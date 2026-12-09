@@ -17,7 +17,7 @@ h1{font-size:22px;line-height:1.2;margin:0 0 5px;font-weight:700}.subtitle{color
 .panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
 .panel-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
 .panel-head h2{font-size:16px;margin:0;color:var(--navy)}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.content{padding:22px}.section-title{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#54708a;font-weight:700;margin:3px 0 13px}
+.content{padding:22px}.section-title{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#1769aa;font-weight:700;margin:3px 0 13px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{min-width:0}.field.full{grid-column:1/-1}
 label{display:block;font-size:12px;font-weight:650;color:#354b61;margin-bottom:6px}
 input,select,textarea{width:100%;border:1px solid #ccd8e4;border-radius:9px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline:none;min-height:42px}
@@ -91,12 +91,12 @@ const headers = source.headers;
 const rows = source.records;
 const byName = Object.fromEntries(headers.map((h,i)=>[h,i]));
 const idx = name => byName[name];
-//const decisionOpts = splitOptions(rows[0]?.[idx("Select Option")] || "");
-const decisionOpts = [
-    "Head Required for state",
-    "Head Not Required for state",
-    "New Head to be added"
-];
+const decisionOpts = splitOptions(rows[0]?.[idx("Select Option")] || "");
+//const decisionOpts = [
+//    "Head Required for state",
+//    "Head Not Required for state",
+//    "New Head to be added"
+//];
 function splitOptions(raw){
   if(!raw) return [];
   return raw.split(/\s*\/\s*(?=\d+\.)/).map(s=>s.replace(/^\s*\d+\.\s*/,"").trim()).filter(Boolean);
